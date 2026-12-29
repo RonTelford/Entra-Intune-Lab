@@ -1,64 +1,31 @@
 # Entra ID + Intune Lab
 
-Cloud identity and device management lab — Entra fundamentals,
-device enrollment, and MDM connection, before any Conditional
-Access or compliance work.
+Cloud identity and device management lab in a Microsoft 365 Business Premium tenant: user lifecycle, device enrollment, MDM, and ticket-style admin practice.
 
-**Environment**
-- Microsoft 365 Business Premium trial tenant (started October 24, 2026)
-- Windows 11 Pro test VM in VMware Workstation on a desktop host
-  (separate from the Active Directory lab, which runs on a laptop)
-- Test user: standard user, no administrator access, licensed for
-  Business Premium
-- Admin work done from the host browser (Microsoft 365 admin center,
-  Entra admin center, Intune admin center); the VM is the managed
-  test device only — the host computer itself was not Entra-joined
+## Environment
+- Microsoft 365 Business Premium tenant (lab)
+- Windows 11 Pro test VM in VMware Workstation (separate from the Active Directory lab)
+- Standard test user, licensed for Business Premium, no administrator access
+- Admin work from the host browser (Microsoft 365, Entra, and Intune admin centers); the VM is the managed test device only
 
-**What was done and verified**
-1. Created a test user in the Microsoft 365 admin center and assigned
-   a Business Premium license. The user is a standard user with no
-   administrator access.
-2. Set up the Windows 11 Pro VM for work or school and signed in with
-   the test user, Entra-joining the device to the trial tenant.
-   Windows Hello PIN was NOT set up — sign-in is with the test user
-   password. A PIN can be added later from Settings > Accounts >
-   Sign-in options, but it is not part of this verified work.
-3. Verified the join on the device:
-   - `whoami` returns `azuread\testuser`
-   - `hostname` returns `WIN11-Intune`
-   - `dsregcmd /status` shows `AzureAdJoined: YES`,
-     `EnterpriseJoined: NO`, `DomainJoined: NO`
-4. Verified MDM enrollment in Settings > Accounts > Access work or
-   school: the device shows as connected to the tenant's MDM and to
-   the tenant's Entra ID, and the device is listed in the Intune
-   admin center on the host.
+## Verified work
+1. **Test user + license** — created in the Microsoft 365 admin center, Business Premium assigned, standard user.
+2. **Entra Join** — Windows 11 VM set up for work or school, joined to the tenant. Windows Hello PIN not set up (password sign-in).
+3. **Join verified on device** — `whoami` → `azuread\testuser`, `dsregcmd /status` → `AzureAdJoined: YES`.
+4. **MDM enrollment verified** — Settings > Accounts > Access work or school shows MDM + Entra ID connected; device listed in the Intune admin center.
 
-**What is NOT claimed here yet**
-Conditional Access policies, compliance policies, configuration
-profiles, and app deployment are next steps and are
-not claimed as completed until they are actually built and verified
-in the tenant. The trial tenant is a lab tenant only, not a
-production environment.
+## Lab packs in this repo
+- **[Entra/Intune lab notes (Nov 7–8)](entra-intune-lab-nov7-8.md)** — session notes from the enrollment work.
+- **[M365 Business pack — Tickets 1–4](m365-business-pack-tickets-1-4.md)** and **[Tickets 5–10](m365-business-pack-tickets-5-10.md)** — ten ticket-style admin tasks worked in the tenant.
+- **[First 90 Days pack — Tickets 1–5](first-90-days-pack-tickets-1-5.md)** — onboarding-style tasks: accounts, groups, access, and device checks.
 
-**Screenshots (redacted)**
-- `screenshots/AdminCenterTestUser.png` — Test user in
-  the Microsoft 365 admin center: standard user, no administrator
-  access.
-- `screenshots/AzureADjoined.png` — `whoami`,
-  `hostname`, and `dsregcmd /status` on WIN11-Intune confirming
-  Entra Join.
-- `screenshots/AccessWorkOrSchoolMDMConnected.png` — Settings >
-  Accounts > Access work or school showing the device connected to
-  MDM and Entra ID.
+## Screenshots (redacted)
+In [`screenshots/`](screenshots/): test user in the admin center, `dsregcmd` join proof, Access work or school MDM connection. Tenant domain, account addresses, device ID, and certificate thumbprint are blacked out. No passwords or credentials anywhere in this repo.
 
-**Redaction note**
-Tenant domain, admin account addresses, device ID, and certificate
-thumbprint are blacked out in all screenshots. No passwords, PINs,
-or admin credentials are included anywhere in this folder.
+## Not claimed yet
+Conditional Access, compliance policies, configuration profiles, and app deployment are next steps — not claimed until built and verified in the tenant.
 
-**Next steps**
-- Conditional Access policy in report-only mode first (never
-  enforce-first), excluding the admin account
-- Intune compliance policy and configuration profile for the test
-  device
+## Next steps
+- Conditional Access in report-only mode first (never enforce-first), admin account excluded
+- Intune compliance policy + configuration profile for the test device
 - Win32 app deployment in a phased rollout
